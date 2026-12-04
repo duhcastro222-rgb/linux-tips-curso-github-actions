@@ -1,4 +1,4 @@
-name: Lendo arquivos compartilhados entre steps
+name: Lendo arquivos compartilhados entre jobs
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-      job_1 :
+  job_1:
     runs-on: ubuntu-latest
     steps:
       - name: Confere versao Ubuntu
@@ -15,35 +15,31 @@ jobs:
       - name: Exibir uma mensagem
         run: echo "treta em pai" > mensagem.txt
 
-      - uses : actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: strigus-upload
           path: ${{ github.workspace }}/mensagem.txt
 
-job_2:
+  job_2:
     runs-on: ubuntu-latest
     needs: job_1
     steps:
-      - name : ver conteudo do arquivo
+      - name: ver conteudo do diretorio
         run: ls -lha
 
-      - uses : actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: strigus-upload
           path: strigus
 
-      - name : ver conteudo do arquivo
-      runs: ls -lha && ls ./strigus/
+      - name: ver conteudo baixado
+        run: ls -lha && ls ./strigus/
 
-      - name : acessar o arquivo
+      - name: acessar o arquivo
         run: mv ./strigus/mensagem.txt . && rm -rf ./strigus
 
-        - name : ver conteudo do arquivo
-          run: ls -lha
+      - name: ver conteudo apos mover
+        run: ls -lha
 
-      - name : ler o conteudo do arquivo
+      - name: ler o conteudo do arquivo
         run: cat mensagem.txt
-
-            
-
-

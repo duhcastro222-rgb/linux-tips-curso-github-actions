@@ -1,7 +1,9 @@
 name: Lendo arquivos compartilhados entre steps
 
 on:
-   workflow_dispatch
+   push:
+      branches:
+         - main
 
 
 jobs:
