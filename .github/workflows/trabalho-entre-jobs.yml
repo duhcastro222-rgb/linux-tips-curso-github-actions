@@ -1,14 +1,14 @@
 name: Lendo arquivos compartilhados entre steps
-# ^ 0 espaços — coluna zero, nível mais alto
+
 
 on:
-# ^ 0 espaços
+
   push:
-# ^ 2 espaços (entrou um nível dentro de "on")
+
     branches:
-#   ^ 4 espaços (entrou um nível dentro de "push")
+
       - main
-#     ^ 6 espaços (item de lista dentro de "branches") — sem os : no final
+
 
 jobs:
 # ^ 0 espaços
